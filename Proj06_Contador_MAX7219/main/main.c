@@ -21,8 +21,7 @@ void app_main(void) {
 
   // --- Configuração do pino do botão ---
   gpio_set_direction(BUTTON_PLUS, GPIO_MODE_INPUT);        // Define o pino como entrada
-  gpio_set_pull_mode(BUTTON_PLUS, GPIO_PULLUP_ENABLE);     // Habilita o resistor de pull-up interno
-  gpio_set_intr_type(BUTTON_PLUS, GPIO_INTR_LOW_LEVEL);    // (Opcional) Define tipo de interrupção, usado pelo PCNT
+  gpio_set_pull_mode(BUTTON_PLUS, GPIO_PULLUP_ONLY);       // Habilita o resistor de pull-up interno
 
   // --- Configuração da unidade do Contador de Pulsos (PCNT) ---
   pcnt_unit_config_t unit_config = {
