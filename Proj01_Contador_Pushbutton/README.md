@@ -64,15 +64,15 @@ Na função `app_main`, o pino do botão é configurado como entrada com um resi
 ```c
 // --- Configuração do pino do botão ---
 gpio_set_direction(GPIO_NUM_1, GPIO_MODE_INPUT);
-gpio_set_pull_mode(GPIO_NUM_1, GPIO_PULLUP_ENABLE);
-gpio_set_intr_type(GPIO_NUM_1, GPIO_INTR_LOW_LEVEL);
+gpio_set_pull_mode(GPIO_NUM_1, GPIO_PULLUP_ONLY);
+gpio_set_intr_type(GPIO_NUM_1, GPIO_INTR_NEGEDGE);
 
 // --- Configuração do serviço de interrupção ---
 gpio_install_isr_service(0);
 gpio_isr_handler_add(GPIO_NUM_1, button_isr, NULL);
 ```
 
-Isso faz com que a função `button_isr` seja chamada automaticamente pelo hardware sempre que o pino `GPIO 1` for para nível baixo (ou seja, quando o botão for pressionado).
+Isso faz com que a função `button_isr` seja chamada automaticamente pelo hardware uma vez a cada borda de descida do pino `GPIO 1` (ou seja, no instante em que o botão é pressionado).
 
 #### 2\. A Rotina de Interrupção (ISR)
 
