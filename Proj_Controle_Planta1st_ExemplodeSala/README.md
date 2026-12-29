@@ -1,32 +1,24 @@
-# _Sample project_
+# Controle PI de uma planta de 1ª ordem
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
+Exemplo feito em sala na disciplina EGM0029, Sistemas Embarcados para Controle e Automação (UFRN, 2025.2). O ESP32-S3 lê a saída da planta pelo ADC, calcula um controlador proporcional-integral a cada 1 ms e envia o sinal de controle por um DAC R-2R de 8 bits.
 
-This is the simplest buildable example. The example is used by command `idf.py create-project`
-that copies the project to user specified path and set it's name. For more information follow the [docs page](https://docs.espressif.com/projects/esp-idf/en/latest/api-guides/build-system.html#start-a-new-project)
+## Como funciona
 
+1. Um `esp_timer` executa a malha de controle a cada 1 ms.
+2. O ADC1 lê a saída da planta, com 12 bits.
+3. O PI usa `Kc = 2,075` e `Ki = 1,06`, na forma `Kc (s + Ki) / s`.
+4. A referência alterna entre 0,5 V e 1,0 V a cada 20 s.
 
+## Ligações
 
-## How to use example
-We encourage the users to use the example as a template for the new projects.
-A recommended way is to follow the instructions on a [docs page](https://docs.espressif.com/projects/esp-idf/en/latest/api-guides/build-system.html#start-a-new-project).
+| Sinal | Pino do ESP32-S3 |
+| --- | --- |
+| Saída da planta (entrada do ADC) | GPIO 1 |
+| DAC R-2R | GPIO 4 a GPIO 11 |
 
-## Example folder contents
+## Como compilar
 
-The project **sample_project** contains one source file in C language [main.c](main/main.c). The file is located in folder [main](main).
-
-ESP-IDF projects are built using CMake. The project build configuration is contained in `CMakeLists.txt`
-files that provide set of directives and instructions describing the project's source files and targets
-(executable, library, or both). 
-
-Below is short explanation of remaining files in the project folder.
-
+```bash
+idf.py set-target esp32s3
+idf.py build flash monitor
 ```
-├── CMakeLists.txt
-├── main
-│   ├── CMakeLists.txt
-│   └── main.c
-└── README.md                  This is the file you are currently reading
-```
-Additionally, the sample project contains Makefile and component.mk files, used for the legacy Make based build system. 
-They are not used or needed when building with CMake and idf.py.
