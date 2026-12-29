@@ -106,13 +106,11 @@ O loop `for(;;)` é o cérebro da aplicação. Ele tem duas responsabilidades pr
 2.  **Atualizar o Display:**
 
     ```c
-    for (int i=0; i<7; i++) {
-      gpio_set_level(i + 4, matriz[count][i]); 
-    }
+    display_set(segs, count);
     ```
 
       - Esta parte do código é responsável por "desenhar" o número no display.
-      - Ele itera sobre os 7 segmentos e usa a `matriz` de consulta para obter o padrão de bits correto para o valor atual de `count`, acendendo ou apagando cada pino GPIO correspondente.
+      - A função `display_set` itera sobre os 7 segmentos e usa a `matriz` de consulta para obter o padrão de bits correto para o valor atual de `count`, acendendo ou apagando cada pino GPIO correspondente.
 
 Essa arquitetura desacoplada (ISR rápida e lógica no loop principal) é um padrão de design robusto e eficiente para sistemas embarcados.
 
