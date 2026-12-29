@@ -23,6 +23,14 @@ void IRAM_ATTR timer_isr(void *arg);
 // --- Função Principal ---
 void app_main(void)
 {
+    // --- Configuração do Display ---
+    // Pinos dos segmentos a, b, c, d, e, f, g.
+    const int segs[7] = {
+        GPIO_NUM_4, GPIO_NUM_5, GPIO_NUM_6,
+        GPIO_NUM_7, GPIO_NUM_8, GPIO_NUM_9, GPIO_NUM_10
+    };
+    display_init(segs); // Sem isso os pinos não são configurados como saída.
+
     // --- Configuração do Timer de Alta Resolução ---
     // Define os argumentos para a criação do timer, especificando a função de callback.
     const esp_timer_create_args_t timer_args = {
@@ -48,13 +56,8 @@ void app_main(void)
         }
       }
 
-      // --- Atualização Direta do Display de 7 Segmentos ---
-      // Itera sobre os 7 segmentos do display.
-      for (int i=0; i<7; i++) {
-        // Define o nível de cada pino (GPIO 4 a 10) de acordo com o padrão
-        // para o dígito 'count' na matriz de consulta.
-        gpio_set_level(i + 4, matriz[count][i]); 
-      }
+      // Atualiza o display com o dígito atual.
+      display_set(segs, count);
       
       // Pausa a tarefa por 100ms para não sobrecarregar a CPU.
       vTaskDelay(100 / portTICK_PERIOD_MS);
@@ -65,8 +68,6 @@ void app_main(void)
 // Esta função é executada automaticamente pelo hardware a cada 1 segundo.
 void IRAM_ATTR timer_isr(void *arg)
 {
-    // Define o nível do pino 5 (pode ser usado para depuração, como um "heartbeat").
-    gpio_set_level(GPIO_NUM_5, f_led);
     // Aciona a flag, sinalizando para o loop principal que 1 segundo se passou.
     f_led = 1;
 }
