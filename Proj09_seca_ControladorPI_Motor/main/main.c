@@ -54,7 +54,7 @@ void app_main(void)
 
 
     gpio_set_direction(GPIO_NUM_47, GPIO_MODE_INPUT);         
-    gpio_set_pull_mode(GPIO_NUM_47, GPIO_PULLUP_ENABLE);
+    gpio_set_pull_mode(GPIO_NUM_47, GPIO_PULLUP_ONLY);
     gpio_set_intr_type(GPIO_NUM_47, GPIO_INTR_POSEDGE);
 
 
