@@ -10,6 +10,7 @@ Atividades da disciplina EGM0029, Sistemas Embarcados para Controle e Automaçã
 | [Proj06](Proj06_Contador_MAX7219) | Contador de pulsos em matriz de LED 8x8 | PCNT, SPI |
 | [Proj07](Proj07_UART_Read) | Dígito recebido pela serial e exibido no display | UART |
 | [Proj09](Proj09_seca_ControladorPI_Motor) | Controle PI de velocidade de motor CC | LEDC (PWM), GPTimer, encoder |
+| [Controle de planta de 1ª ordem](Proj_Controle_Planta1st_ExemplodeSala) | Controlador PI, exemplo feito em sala | ADC, esp_timer, DAC R-2R |
 
 ## Como compilar
 
