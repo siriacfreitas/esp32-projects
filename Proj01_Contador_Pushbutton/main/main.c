@@ -35,8 +35,8 @@ void app_main(void)
 
     // --- Configuração do pino do botão ---
     gpio_set_direction(GPIO_NUM_1, GPIO_MODE_INPUT);         // Define o pino do botão como entrada.
-    gpio_set_pull_mode(GPIO_NUM_1, GPIO_PULLUP_ENABLE);      // Habilita o resistor de pull-up interno.
-    gpio_set_intr_type(GPIO_NUM_1, GPIO_INTR_LOW_LEVEL);     // Define a interrupção para ser acionada em nível baixo.
+    gpio_set_pull_mode(GPIO_NUM_1, GPIO_PULLUP_ONLY);        // Habilita o resistor de pull-up interno.
+    gpio_set_intr_type(GPIO_NUM_1, GPIO_INTR_NEGEDGE);       // Dispara uma vez por toque, na borda de descida.
     
     // --- Configuração do serviço de interrupção ---
     gpio_install_isr_service(0); // Instala o serviço de interrupção global para os GPIOs.
